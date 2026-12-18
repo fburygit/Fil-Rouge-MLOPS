@@ -1,0 +1,6 @@
+[core]
+    remote = b2
+['remote "b2"']
+    url = s3://fil-rouge-mlops-2026/dvc
+    endpointurl = https://s3.eu-central-003.backblazeb2.com
+    region = eu-central-003
