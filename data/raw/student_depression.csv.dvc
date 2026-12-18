@@ -1,0 +1,5 @@
+outs:
+- md5: b3785d2addea9a5f9cc7009cf65e1221
+  size: 387819
+  hash: md5
+  path: student_depression.csv
