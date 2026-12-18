@@ -1,0 +1,80 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/student_depression.csv
+      hash: md5
+      md5: b3785d2addea9a5f9cc7009cf65e1221
+      size: 387819
+    - path: src/prepare.py
+      hash: md5
+      md5: ffb96824479f6817f24f5eeeb0b79d7a
+      size: 1378
+    params:
+      params.yaml:
+        data:
+          raw_path: data/raw/student_depression.csv
+          target: Depression
+          positive_label: Yes
+          drop_columns:
+          - Health_condition
+        prepare:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 5deebd946b8aeaadd9ff25a8e26de012
+      size: 69502
+    - path: data/processed/train.csv
+      hash: md5
+      md5: ba93ff4ea3b6964e41f7b48aff7c72d2
+      size: 277190
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: ba93ff4ea3b6964e41f7b48aff7c72d2
+      size: 277190
+    - path: src/train.py
+      hash: md5
+      md5: 4dd0122688f8e59301a79fdd78de74d9
+      size: 1691
+    params:
+      params.yaml:
+        data.target: Depression
+        train:
+          n_estimators: 200
+          max_depth: 8
+          class_weight: balanced
+          random_state: 42
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 3ad6d68df540aa012ad1f9dad5d37191
+      size: 6010235
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 5deebd946b8aeaadd9ff25a8e26de012
+      size: 69502
+    - path: models/model.joblib
+      hash: md5
+      md5: 3ad6d68df540aa012ad1f9dad5d37191
+      size: 6010235
+    - path: src/evaluate.py
+      hash: md5
+      md5: d64ee53e356304272a7cd2347aa473a3
+      size: 1731
+    params:
+      params.yaml:
+        data.target: Depression
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: dce97a487695d44866f3f76d4cea18ad
+      size: 104

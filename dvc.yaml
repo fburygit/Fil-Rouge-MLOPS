@@ -1,0 +1,37 @@
+# Pipeline complet : dvc repro
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/raw/student_depression.csv
+    params:
+      - data
+      - prepare
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+    params:
+      - data.target
+      - train
+    outs:
+      - models/model.joblib
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models/model.joblib
+      - data/processed/test.csv
+    params:
+      - data.target
+    metrics:
+      # Petit fichier lisible : suivi par Git plutôt que par DVC
+      - reports/metrics.json:
+          cache: false
