@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets
+.env
+*.pem
+*credentials*
+
+# Données : versionnées par DVC, pas par Git
+*.csv
+
+# Support de cours : le dépôt est public
+fil-rouge.pdf
