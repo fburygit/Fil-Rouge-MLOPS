@@ -17,3 +17,7 @@ fil-rouge.pdf
 
 # Modèles entraînés : recréés par src/train.py
 *.joblib
+
+# MLflow en local : base des runs et artefacts
+mlflow.db*
+mlruns/
