@@ -1,0 +1,11 @@
+data:
+  raw_path: data/raw/student_depression.csv
+  target: Depression
+  positive_label: "Yes"
+  # Fuite de données suspectée : Critical = 100 % de dépression, Good = 0 %
+  drop_columns:
+    - Health_condition
+
+prepare:
+  test_size: 0.2
+  random_state: 42
