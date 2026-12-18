@@ -14,3 +14,6 @@ venv/
 
 # Support de cours : le dépôt est public
 fil-rouge.pdf
+
+# Modèles entraînés : recréés par src/train.py
+*.joblib

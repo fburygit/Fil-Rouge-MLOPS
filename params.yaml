@@ -9,3 +9,10 @@ data:
 prepare:
   test_size: 0.2
   random_state: 42
+
+train:
+  n_estimators: 200
+  max_depth: 8
+  # Compense le déséquilibre : 27 % de dépression seulement
+  class_weight: balanced
+  random_state: 42
