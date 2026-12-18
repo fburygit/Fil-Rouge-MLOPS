@@ -1,0 +1,24 @@
+# Versions testées avec Python 3.14.3
+
+# Données et modèle
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+joblib==1.6.0
+matplotlib==3.11.2
+PyYAML==6.0.4
+
+# Versioning des données (dvc-s3 : stockage partagé compatible S3)
+dvc==3.67.1
+dvc-s3==3.3.0
+
+# Suivi des expériences et registre de modèles
+mlflow==3.18.1
+
+# Détection de dérive (test KS)
+scipy==1.18.1
+
+# Service de prédiction et métriques
+fastapi==0.168.3
+uvicorn==0.58.0
+prometheus-client==0.27.0
